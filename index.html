@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoMapper — Field Notes</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">
+      ◈ GeoMapper
+      <span>field notes</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnAddNote">✚ Add Note</button>
+      <button class="btn" id="btnExportImg">⬡ Export Image</button>
+      <button class="btn" id="btnExportData">↓ Export Data</button>
+      <label class="btn">
+        ↑ Import Data
+        <input type="file" id="importDataInput" accept=".json">
+      </label>
+      <button class="btn danger" id="btnClearAll">✕ Clear All</button>
+    </div>
+  </header>
+
+  <!-- ── WORKSPACE ── -->
+  <div class="workspace">
+
+    <!-- ── SIDEBAR ── -->
+    <div class="sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="layers">Layers</button>
+        <button class="tab-btn" data-tab="notes">Notes</button>
+      </div>
+
+      <!-- LAYERS TAB -->
+      <div class="tab-panel active" id="tab-layers">
+        <div class="panel-section">
+          <h3>Load File</h3>
+          <div class="dropzone" id="dropzone">
+            <span class="drop-icon">⊕</span>
+            Drop GPX, GeoJSON, or CSV<br>
+            <small>or click to browse</small>
+            <input type="file" id="fileInput" accept=".gpx,.geojson,.json,.csv">
+          </div>
+        </div>
+        <h3 class="list-heading">Loaded Layers</h3>
+        <div class="layers-list" id="layersList">
+          <div class="empty-state">No layers loaded yet.<br>Drop a GPS file to begin.</div>
+        </div>
+      </div>
+
+      <!-- NOTES TAB -->
+      <div class="tab-panel" id="tab-notes">
+        <div class="panel-section notes-panel-header">
+          <h3>Geo Notes</h3>
+          <span id="noteCount">0 notes</span>
+        </div>
+        <div class="notes-list" id="notesList">
+          <div class="empty-state">No notes yet.<br>Click "Add Note" then tap the map.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MAP ── -->
+    <div id="map"></div>
+  </div>
+
+  <!-- ── STATUS BAR ── -->
+  <div class="statusbar">
+    <div class="mode-indicator" id="modeIndicator">
+      <div class="pulse"></div> Click map to place note
+    </div>
+    <span id="layerInfo">0 layers · 0 features</span>
+    <span class="coords-display" id="coordsDisplay">—</span>
+  </div>
+
+  <!-- ── NOTE MODAL ── -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal">
+      <h2 id="modalTitle">New Geo Note</h2>
+      <div class="modal-coords" id="modalCoords"></div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="noteTitle" placeholder="Location name...">
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="noteBody" placeholder="Observations, description, details..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tag</label>
+        <input type="text" id="noteTag" placeholder="e.g. landmark, hazard, camp...">
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="cancelNote">Cancel</button>
+        <button class="btn primary" id="saveNote">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <!-- App JS -->
+  <script src="app.js"></script>
+
+</body>
+</html>
